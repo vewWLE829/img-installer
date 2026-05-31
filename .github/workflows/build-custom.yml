@@ -43,10 +43,14 @@ jobs:
           download_url="${{ github.event.inputs.download_url }}"
           ./custom.sh "$download_url"
 
+      - name: "Set release date"
+        run: echo "RELEASE_DATE=$(TZ='Asia/Shanghai' date +'%Y_%m_%d')" >> "$GITHUB_ENV"
+
       - name: "Publish"
         uses: softprops/action-gh-release@v2.2.1
         with:
-          tag_name: "Custom-Installer-x86_64-ISO"
+          tag_name: "Custom-Installer-x86_64-ISO-${{ env.RELEASE_DATE }}-${{ github.run_number }}"
+          name: "Custom Installer x86_64 ISO ${{ env.RELEASE_DATE }} #${{ github.run_number }}"
           body_path: "${{ github.workspace }}/supportFiles/custom/info.md"
           files: |
             output/custom-installer-x86_64.iso
